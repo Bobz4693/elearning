@@ -1,9 +1,18 @@
-resource server:
-  resourceserver:
 spring:
+  security:
+    oauth2:
+      resource server:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/a01-m1
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
   datasource:
     url: jdbc:postgresql://localhost:5432/e-learning
     driver-class-name: org.postgresql.Driver
