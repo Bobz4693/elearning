@@ -14,39 +14,27 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain apiSecurity(HttpSecurity http) {
-        http.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
-        public SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
 
-            http.oauth2ResourceServer(oauth2 ->
-                    oauth2.jwt(Customizer.withDefaults()));
+        // Security mechanism (OAUTH2 & JWT)
+        http.oauth2ResourceServer(oauth2 -> oauth2
+                .jwt(Customizer.withDefaults())
+        );
 
-            http.authorizeHttpRequests(endpoints -> endpoints
-                    http.authorizeHttpRequests(auth -> auth
-                                    .requestMatchers(
-                                            "/swagger-ui/**",
-                                            "/swagger-ui.html",
-                                            "/v3/api-docs/**"
-                                    )
-                                    .permitAll()
-                                    .requestMatchers("/api/v1/categories/**")
-                            ).permitAll()
+        http.authorizeHttpRequests(endpoints -> endpoints
+                .requestMatchers("/v3/api-docs/**",
+                        "/swagger-ui/**",
+                        "/swagger-ui.html").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/categories/**").permitAll()
+                .anyRequest().authenticated()
+        );
 
-                            .requestMatchers(HttpMethod.GET, "/api/v1/categories/**")
-                            .permitAll()
+        http.sessionManagement(state -> state
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
-                            .anyRequest()
-                            .authenticated()
-            );
+        http.csrf(AbstractHttpConfigurer::disable);
+        http.formLogin(AbstractHttpConfigurer::disable);
 
-            http.sessionManagement(state -> state
-                    .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-            http.sessionManagement(session ->
-                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-
-            http.csrf(AbstractHttpConfigurer::disable);
-            http.formLogin(AbstractHttpConfigurer::disable);
-
-            return http.build();
-        }
+        return http.build();
     }
+
 }
