@@ -2,6 +2,7 @@ package co.istad.hom.webmvc.elearning.video;
 
 
 import co.istad.hom.webmvc.elearning.comment.Comment;
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import co.istad.hom.webmvc.elearning.course.Course;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -15,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "videos")
-public class Video {
+public class Video extends BasedEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

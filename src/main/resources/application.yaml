@@ -3,7 +3,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080/realms/a01-m1
+          issuer-uri: http://localhost:8080/realms/elearning
   jpa:
     hibernate:
       ddl-auto: update

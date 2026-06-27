@@ -1,6 +1,7 @@
 package co.istad.hom.webmvc.elearning.category;
 
 
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import co.istad.hom.webmvc.elearning.course.Course;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "categories")
-public class Category {
+public class Category extends BasedEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

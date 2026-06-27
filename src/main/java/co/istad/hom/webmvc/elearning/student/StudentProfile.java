@@ -2,6 +2,7 @@ package co.istad.hom.webmvc.elearning.student;
 
 
 import co.istad.hom.webmvc.elearning.Enrollment.Enrollment;
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -17,7 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "student_profiles")
-public class StudentProfile {
+public class StudentProfile extends BasedEntity {
     @Id
     private String userId;
 

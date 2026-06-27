@@ -1,6 +1,7 @@
 package co.istad.hom.webmvc.elearning.comment;
 
 
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import co.istad.hom.webmvc.elearning.video.Video;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +15,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "comments")
-public class Comment {
+public class Comment extends BasedEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

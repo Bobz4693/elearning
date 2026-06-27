@@ -1,6 +1,7 @@
 package co.istad.hom.webmvc.elearning.Enrollment;
 
 
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import co.istad.hom.webmvc.elearning.course.Course;
 import co.istad.hom.webmvc.elearning.student.StudentProfile;
 import jakarta.persistence.*;
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table(name = "enrollments")
-public class Enrollment {
+public class Enrollment extends BasedEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

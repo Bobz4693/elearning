@@ -1,6 +1,7 @@
 package co.istad.hom.webmvc.elearning.instructor;
 
 
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import co.istad.hom.webmvc.elearning.course.Course;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -17,7 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "instructor_profiles")
-public class InstructorProfile {
+public class InstructorProfile extends BasedEntity {
 
     public InstructorProfile(String userId) {
         this.userId = userId;

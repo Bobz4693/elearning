@@ -2,6 +2,7 @@ package co.istad.hom.webmvc.elearning.course;
 
 import co.istad.hom.webmvc.elearning.Enrollment.Enrollment;
 import co.istad.hom.webmvc.elearning.category.Category;
+import co.istad.hom.webmvc.elearning.config.auditing.BasedEntity;
 import co.istad.hom.webmvc.elearning.instructor.InstructorProfile;
 import co.istad.hom.webmvc.elearning.video.Video;
 import jakarta.persistence.*;
@@ -18,7 +19,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "courses")
-public class Course {
+public class Course extends BasedEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -33,8 +34,6 @@ public class Course {
     private String level;
     private BigDecimal price;
     private Float discountPercent;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 
     @ManyToOne
     private Category category;
