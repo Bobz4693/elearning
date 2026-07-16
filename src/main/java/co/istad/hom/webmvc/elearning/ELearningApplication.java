@@ -14,7 +14,7 @@ import java.util.List;
 @EnableConfigurationProperties
 @SpringBootApplication
 @EnableJpaAuditing
-public class ELearningApplication implements CommandLineRunner {
+public class ELearningApplication {
     public static void main(String[] args) {
 
             SpringApplication.run(ELearningApplication.class, args);

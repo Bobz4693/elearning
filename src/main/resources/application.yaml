@@ -17,8 +17,8 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:8432/elearning_db
     driver-class-name: org.postgresql.Driver
-    username: postgres
-    password: 1234
+    username: m1usr
+    password: qwerqwer
   application:
     name: E-Learning
 server:
