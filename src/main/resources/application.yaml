@@ -15,7 +15,7 @@ spring:
         ddl-auto: update
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/e-learning
+    url: jdbc:postgresql://localhost:8432/elearning_db
     driver-class-name: org.postgresql.Driver
     username: postgres
     password: 1234
@@ -23,3 +23,9 @@ spring:
     name: E-Learning
 server:
     port: 8888
+keycloak:
+  server-url: http://localhost:8080
+  client-id: spring-boot-elearning
+  client-secret: ALTVTb36nO4FmwYDHJP8l750TyKTqqnH
+  realm: master
+  target-realm: elearning

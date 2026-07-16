@@ -1,0 +1,17 @@
+package co.istad.hom.webmvc.elearning.feature.auth.dto;
+
+import lombok.Getter;
+
+@Getter
+public enum GenderOptions {
+    FEMALE("Female"),
+    MALE("Male"),
+    OTHER("Other");
+
+    private final String gender;
+
+    GenderOptions(String gender) {
+        this.gender = gender;
+    }
+
+}

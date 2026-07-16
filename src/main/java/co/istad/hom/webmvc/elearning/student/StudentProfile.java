@@ -21,7 +21,7 @@ import java.util.List;
 public class StudentProfile extends BasedEntity {
     @Id
     private String userId;
-
+    private String email;
     private String university;
     private String major;
     private String biography;
